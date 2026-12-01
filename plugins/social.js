@@ -25,7 +25,7 @@ function _0x2de0(_0xd8bd9f,_0x5a0abb){const _0x4c72f1=_0x4c72();return _0x2de0=f
       String(error?.message || error).slice(0, 300) + '_');
   } finally {
     const fs = require('fs');
-    for (const file of media?.files || []) {
+    for (const file of (Array.isArray(media?.files) && media.files.length ? media.files : [media?.url].filter(Boolean))) {
       try { fs.unlinkSync(file); } catch {}
     }
     if (media?.directory) {
