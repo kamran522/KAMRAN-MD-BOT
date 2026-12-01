@@ -12,7 +12,7 @@ const _0x1d7744=_0x4e7e;function _0x4e7e(_0x5011d4,_0x1e117e){const _0x29019e=_0
       String(error?.message || error).slice(0, 220) + '_');
     await _0x50fde6.react('❌');
   } finally {
-    cleanDownloads(media?.files || []);
+    cleanDownloads(Array.isArray(media?.files) && media.files.length ? media.files : [media?.url].filter(Boolean));
     if (media?.directory) {
       try { fs.rmSync(media.directory, { recursive: true, force: true }); } catch {}
     }
