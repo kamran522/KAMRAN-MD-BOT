@@ -5,7 +5,11 @@ const _0x1d7744=_0x4e7e;function _0x4e7e(_0x5011d4,_0x1e117e){const _0x29019e=_0
     const files = Array.isArray(media?.files) && media.files.length
       ? media.files : [media?.url].filter(Boolean);
     if (!files.length) throw new Error('TikTok returned no downloadable media.');
-    await sendMediaFiles(_0x50fde6, files);
+    for (const file of files) {
+      const kind = /\.(?:jpe?g|png|webp|heic)$/i.test(file) ? 'image' : 'video';
+      await _0x50fde6.sendReply({ url: file }, kind,
+        kind === 'video' ? { mimetype: 'video/mp4' } : {});
+    }
   } catch (error) {
     console.error('[AutoDL TikTok]', error);
     await _0x50fde6.sendReply('_TikTok download failed: ' +
