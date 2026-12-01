@@ -181,3 +181,42 @@ extractor reports HTTP 403, 429, or login required, the site may be rejecting
 the server IP or requiring valid cookies. Instagram can require valid cookies
 even for some public Reels; a bot update alone cannot overcome server-side
 restrictions. Never post session cookies or credentials in issue logs.
+
+## TikTok photo slideshows
+
+TikTok links ending in `/@username/photo/POST_ID` are image slideshows, not
+regular videos. The `.tiktok` command and AutoDL now route photo posts through
+`gallery-dl` and send their images to WhatsApp in order. Regular TikTok video
+posts still use `yt-dlp`. Tracking parameters such as `?_r=1&_t=...` are
+removed from photo URLs before extraction.
+
+For Ubuntu/EC2, install the downloader inside the bot's existing virtual
+environment (not system Python):
+
+```sh
+cd ~/KAMRAN-MD-BOT
+./.venv/bin/python -m pip install -U gallery-dl
+./.venv/bin/gallery-dl --version
+./.venv/bin/gallery-dl 'https://www.tiktok.com/@noman_akram_/photo/7714239749656956167'
+```
+
+To deploy the code changes after merging the pull request:
+
+```sh
+cd ~/KAMRAN-MD-BOT
+git pull origin main
+pm2 restart kamran-MD-bot --update-env
+```
+
+If your TikTok account can view a login-required post, optionally configure
+`YTDLP_COOKIES_TIKTOK` as the path to an authorized, private Netscape-format
+TikTok cookies file. Do not commit or share the cookie file. Some posts may
+remain unavailable if TikTok blocks extraction or the post is private,
+deleted, or restricted. This fix cannot bypass those restrictions. It sends
+slideshow images, not the slideshow's background music.
+
+Offline regression tests:
+
+```sh
+node --test tests/tiktok-photo.test.js tests/autodl.test.js
+```
